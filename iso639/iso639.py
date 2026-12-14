@@ -11,20 +11,24 @@ if not __package__:
     __package__ = __name__.split('.')[0]
 
 
+def _data_file(name):
+    import os
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), name)
+
+
 def _fabtabular():
     """
     This function retrieves the ISO 639 and inverted names datasets as tsv files and returns them as lists.
     """
     import csv
     import sys
-    from pkg_resources import resource_filename
 
-    data = resource_filename(__package__, 'iso-639-3.tab')
-    inverted = resource_filename(__package__, 'iso-639-3_Name_Index.tab')
-    macro = resource_filename(__package__, 'iso-639-3-macrolanguages.tab')
-    part5 = resource_filename(__package__, 'iso639-5.tsv')
-    part2 = resource_filename(__package__, 'iso639-2.tsv')
-    part1 = resource_filename(__package__, 'iso639-1.tsv')
+    data = _data_file('iso-639-3.tab')
+    inverted = _data_file('iso-639-3_Name_Index.tab')
+    macro = _data_file('iso-639-3-macrolanguages.tab')
+    part5 = _data_file('iso639-5.tsv')
+    part2 = _data_file('iso639-2.tsv')
+    part1 = _data_file('iso639-1.tsv')
 
     # if sys.version_info[0] == 2:
     #     from urllib2 import urlopen
@@ -236,9 +240,8 @@ class Iso639(object):
             import csv
             import re
             from datetime import datetime
-            from pkg_resources import resource_filename
 
-            with open(resource_filename(__package__, 'iso-639-3_Retirements.tab')) as rf:
+            with open(_data_file('iso-639-3_Retirements.tab')) as rf:
                 rtd = list(csv.reader(rf, delimiter='\t'))[1:]
                 rc = [r[0] for r in rtd]
                 for i, _, _, m, s, d in rtd:
